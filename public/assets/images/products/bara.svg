@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of bara, Newari lentil patties">
+  <!-- Original 2026 illustration (no suitably licensed photo of bara was found). -->
+  <rect width="600" height="600" fill="#e9e2d6"/>
+  <rect x="0" y="420" width="600" height="180" fill="#d8cdbb"/>
+  <ellipse cx="300" cy="320" rx="250" ry="215" fill="#2b2b2b"/>
+  <rect x="520" y="300" width="80" height="34" rx="10" fill="#2b2b2b" transform="rotate(-25 520 300)"/>
+  <ellipse cx="300" cy="320" rx="222" ry="190" fill="#3a3a3a"/>
+  <g fill="#d99a3b" stroke="#a8641c" stroke-width="5">
+    <ellipse cx="300" cy="170" rx="62" ry="44"/><ellipse cx="420" cy="225" rx="62" ry="44"/>
+    <ellipse cx="450" cy="345" rx="62" ry="44"/><ellipse cx="370" cy="445" rx="62" ry="44"/>
+    <ellipse cx="230" cy="445" rx="62" ry="44"/><ellipse cx="150" cy="345" rx="62" ry="44"/>
+    <ellipse cx="180" cy="225" rx="62" ry="44"/>
+  </g>
+  <g fill="#b8732a" opacity=".55">
+    <circle cx="290" cy="160" r="6"/><circle cx="318" cy="182" r="5"/><circle cx="410" cy="215" r="6"/><circle cx="440" cy="240" r="5"/>
+    <circle cx="455" cy="335" r="6"/><circle cx="360" cy="440" r="6"/><circle cx="240" cy="452" r="5"/><circle cx="145" cy="340" r="6"/><circle cx="185" cy="232" r="5"/>
+  </g>
+  <circle cx="300" cy="315" r="62" fill="#fff"/><circle cx="300" cy="315" r="48" fill="#c0392b"/><circle cx="288" cy="304" r="9" fill="#e06b4f"/>
+</svg>

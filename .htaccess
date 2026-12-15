@@ -1,0 +1,14 @@
+# NEW IN 2026 RESTORATION.
+# Only needed if this whole folder is placed inside an Apache web root
+# (e.g. XAMPP/MAMP htdocs). The recommended setup serves public/ only.
+# Blocks direct access to everything outside public/, including legacy/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(legacy|src|config|database|templates|tests|bin|vendor|docs)(/|$) - [F,L]
+    RewriteRule ^\.(env|git) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|phpunit\.xml\.dist)$ - [F,L]
+    RewriteRule ^$ public/ [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of sel roti, ring-shaped rice bread">
+  <!-- Original 2026 illustration (no suitably licensed photo of sel roti was found). -->
+  <rect width="600" height="600" fill="#f2d7c9"/>
+  <rect x="0" y="380" width="600" height="220" fill="#9a5b34"/>
+  <ellipse cx="300" cy="470" rx="250" ry="70" fill="#f4ead8"/>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="300" cy="420" rx="170" ry="48" stroke="#8a4a1f" stroke-width="40"/>
+    <ellipse cx="300" cy="380" rx="170" ry="48" stroke="#9c5527" stroke-width="40"/>
+    <ellipse cx="300" cy="340" rx="170" ry="48" stroke="#a85f2c" stroke-width="40"/>
+    <ellipse cx="380" cy="230" rx="110" ry="130" stroke="#9c5527" stroke-width="40" transform="rotate(25 380 230)"/>
+    <ellipse cx="220" cy="240" rx="110" ry="130" stroke="#b06a34" stroke-width="40" transform="rotate(-20 220 240)"/>
+  </g>
+  <g fill="#e7c08f" opacity=".6">
+    <circle cx="200" cy="330" r="4"/><circle cx="250" cy="300" r="3"/><circle cx="360" cy="300" r="4"/><circle cx="420" cy="330" r="3"/>
+    <circle cx="140" cy="230" r="4"/><circle cx="300" cy="150" r="3"/><circle cx="455" cy="210" r="4"/><circle cx="330" cy="110" r="3"/>
+  </g>
+</svg>

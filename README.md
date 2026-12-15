@@ -1,109 +1,122 @@
+# D'Square Cafe
 
-# D'Square Café
+**An undergraduate Computer Science capstone (2022–2023), restored in 2026.**
 
-![Status](https://img.shields.io/badge/Status-Archived-blue)
-![Project](https://img.shields.io/badge/Project-Undergraduate%20Capstone-purple)
-![Location](https://img.shields.io/badge/Location-Bhaktapur%2C%20Nepal-red)
+A website for D'Square Cafe, a local bakery cafe in Bhaktapur, Nepal: browse local breakfast dishes, cakes and drinks,
+read the cafe's food blog and customer reviews, fill a cart and place an order. Cafe staff manage orders in a
+password-protected area.
 
-## Project Overview
+![Restored home page](docs/screenshots/restored-home.jpg)
 
-D'Square Café is an undergraduate Computer Science
-capstone project designed for a local bakery café
-located in Bhaktapur, Nepal.
+> **About this restoration.** The original project was built over two semesters at Southwest Minnesota State University.
+> Part of the source was lost. In December 2026 the surviving PHP code, database script, research poster and demo video were
+> used to restore it, with AI assistance (Claude). The recovered code is kept untouched in [`legacy/`](legacy/), and
+> [`docs/PROVENANCE.md`](docs/PROVENANCE.md) shows exactly what is original and what was added. Git history starts in 2026;
+> nothing is backdated.
 
-The project focused on creating an interactive
-web-based platform where customers could explore
-local food products, view nutritional information,
-read reviews, and order food online.
+## The project
 
-The project combined web development, database
-management, user interface design, software testing,
-and project management.
+| | Capstone I (2022) | Capstone II (2023) | 2026 restoration |
+|---|---|---|---|
+| Focus | Front end | Back end | Make it complete, secure and runnable |
+| Stack | HTML, CSS, JavaScript | PHP, MySQL, MySQLi | Same stack, no framework |
+| Delivered | Home page and navigation, food menu with descriptions, food blog, customer reviews, responsive design, Undergraduate Research Conference poster | Dynamic product catalog, categories, product pages, related products, cart page, order database design | Working cart and simulated checkout, order management, staff login, security hardening, installer, tests, docs |
 
-## Technologies & Tools
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/prototype-video-126.jpg" alt="2023 back-end prototype"><br><sub>2023 back-end prototype (from the demo video)</sub></td>
+</tr>
+</table>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=html,css,js,mysql" />
-</p>
+## Features
 
-- HTML — Webpage structure
-- CSS — Styling and user interface
-- JavaScript — Interactive functionality
-- MySQL — Database management
+**From the original project**
 
-## Project Objectives
+- Poster design: hero, "Menu Items" cards, blog carousel, "Customers Review", pastry-doodle footer, Poor Story typeface.
+- Database-driven menu by category (Specials, Beverages, Desserts) with the original 12 products and photos.
+- Product pages with category link and "Similar Delicacies".
+- Cart page layout with Update / Empty Cart / Checkout.
 
-- Interactive and user-friendly interface
-- Digital food menu
-- Product descriptions and nutritional information
-- Customer reviews
-- Blogs featuring popular and best-selling foods
-- Online food ordering
-- Online payment functionality
-- Database management
+**Completed or added in 2026** (marked in the code as `REPAIRED`, `RECONSTRUCTED FROM POSTER` or `NEW IN 2026 RESTORATION`)
 
-## Development Lifecycle
+- Session cart with server-side price calculation.
+- **Simulated checkout** (clearly labelled; no payment is taken) writing to the original `orders` / `order_items` tables in one transaction.
+- Order confirmation, visible only to the browser that placed the order.
+- Staff area: order list and filters, status workflow (waiting payment → paid → delivered, or cancelled), review moderation.
+- "Local Favourites" from the poster (Bara, Sel Roti, Samosa, Mo:mo, Jhol Momo, Chatpatey), menu search, nutrition notes.
+- Blog posts and customer reviews stored in the database; visitors can submit reviews for approval.
+- Responsive from phone to desktop, keyboard accessible, works without JavaScript.
 
-The project involved several stages of the
-software development lifecycle (SDLC):
+## Security
 
-1. Opportunity study
-2. Feasibility analysis
-3. Requirements analysis
-4. Requirements specification
-5. System design and planning
-6. Development
-7. Testing and integration
-8. Documentation
+The 2023 code had a SQL injection in `product.php`, a MySQL root password in source, and no escaping, sessions or CSRF
+protection. The restoration adds:
 
-## Documented Development Hours
+- MySQLi **prepared statements** for every query; validated ids.
+- Output escaping everywhere and a strict **Content-Security-Policy**.
+- **CSRF tokens** on every form; one-time checkout token against double orders.
+- Configuration from environment variables / `.env`; least-privilege database user; original password removed from every file.
+- Staff accounts with `password_hash()`, **MANAGER / STAFF roles**, **login rate limiting**, **idle and absolute session timeouts**,
+  session id regeneration, `HttpOnly` + `SameSite` cookies.
+- Legacy code kept outside the web root and blocked by `.htaccess`.
 
-| Activity | Hours |
-|---|---:|
-| Opportunity Study | 2 |
-| Preliminary Feasibility Judgment | 1 |
-| Requirements Analysis | 2 |
-| Requirements Specification | 1 |
-| Preliminary Design and Planning | 3 |
-| Design and Coding | 15 |
-| Testing and Integration | 11 |
-| Documentation (URC) | 3 |
-| Other Documentation | 2 |
-| Research (Angular and TypeScript) | 2 |
-| Other Research | 2 |
-| **Total** | **44** |
+Details: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#security-model).
 
-## Technical Lessons Learned
+## Quick start (macOS)
 
-- Improved knowledge of HTML, CSS, and JavaScript
-- Explored web development frameworks
-- Researched Angular and TypeScript
-- Used GitHub and W3Schools as learning resources
-- Developed debugging and problem-solving skills
-- Gained experience in software testing and integration
+```bash
+brew install php mysql composer && brew services start mysql
+cp .env.example .env                    # set DB_PASS
+php bin/install-database.php            # non-destructive; asks for the MySQL root password
+php bin/create-admin.php manager --role=MANAGER
+php bin/seed-demo.php                   # optional: fictional demo orders
+php -S 127.0.0.1:8000 -t public router.php         # open http://127.0.0.1:8000
+```
 
-## Project Management Lessons
+Full guide with MAMP instructions and troubleshooting: [`INSTALL.md`](INSTALL.md).
 
-- Time management
-- Research and planning
-- Technical documentation
-- Resource utilization
-- Project estimation
+## Tests
 
-## Project Status
+```bash
+composer install
+composer test:unit                                                  # no database needed
+DSQ_TEST_DB_ADMIN_USER=root DSQ_TEST_DB_ADMIN_PASS='' composer test # unit + integration + HTTP
+```
 
-This repository serves as an academic archive of
-my undergraduate capstone project.
+133 tests cover input validation, cart calculations, CSRF, authentication, authorization, rate limiting, session expiry,
+order processing and rollback, migrations, and end-to-end HTTP flows. Test data is fictional.
 
-The original source code is currently unavailable.
-This repository preserves the available project
-documentation, objectives, development activities,
-and technical lessons learned.
+## Database
 
-## Author
+The original four-table schema is preserved; the 2026 migration only adds columns, keys and tables.
 
-Ridip
+```mermaid
+erDiagram
+    product_category ||--o{ products : contains
+    orders ||--|{ order_items : has
+    products ||--o{ order_items : "ordered in"
+    products |o--o{ blog_posts : "featured in"
+```
 
-Undergraduate Computer Science Capstone Project
+Full diagrams (original and restored), table reference and status workflow: [`docs/DATABASE.md`](docs/DATABASE.md).
 
-[GitHub Profile](https://github.com/Ridip11)
+## Repository map
+
+| Path | What |
+|---|---|
+| `public/` | Web root: pages, staff area, CSS, JS, fonts, images |
+| `src/`, `templates/`, `config/` | PHP classes, shared templates, configuration |
+| `database/migrations/` | Non-destructive install scripts |
+| `bin/` | Installer, staff account and demo data commands |
+| `tests/` | PHPUnit unit, integration and HTTP tests |
+| `legacy/` | Recovered 2022–23 material, never executed |
+| `docs/` | Technical docs, database, provenance, asset licences, screenshots |
+
+## Credits and licence
+
+- Original project: Ridip Prajapati, B.Sc. Computer Science, Southwest Minnesota State University.
+- 2026 restoration: Ridip Prajapati with AI assistance (Claude, Anthropic).
+- Photos from Pexels, fonts from Google Fonts (OFL). Full list: [`docs/ASSETS.md`](docs/ASSETS.md).
+- Code and original SVG artwork: [MIT](LICENSE).
+
+Product names, prices and contact details are for demonstration only. This site does not take real orders or payments.
