@@ -11,13 +11,13 @@ header comment.
 | **NEW IN 2026 RESTORATION** | Did not exist in the original project. Added during the 2026 AI-assisted restoration. |
 
 The restoration was done in December 2026 with an AI coding assistant (Claude, by Anthropic), working from the recovered
-files and under the author's direction. Git history starts in 2026; no commits are backdated.
+files and under the author's direction. Original Git history was lost. Retrospective milestone commits use documented academic dates but were created in December 2026.
 
 ## What survived and what did not
 
 | Material | Status | Kept at |
 |---|---|---|
-| Research conference poster (Nov 2022) | Complete | `legacy/poster/` |
+| Research conference poster (Nov 2022) | Complete | Private archive |
 | Capstone I HTML/CSS/JS (homepage, menu, blog, reviews) | **Lost** (author confirmed) | Only as poster screenshots |
 | Capstone II PHP pages: `index.php`, `menu.php`, `news.php`, `product.php`, `cart.php` | Recovered | `legacy/` |
 | `place_order.php`, `assets/backend/functions.php` | Recovered but **empty (0 bytes)**: never written | `legacy/` |

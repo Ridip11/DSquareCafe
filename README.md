@@ -12,7 +12,7 @@ password-protected area.
 > Part of the source was lost. In December 2026 the surviving PHP code, database script, research poster and demo video were
 > used to restore it, with AI assistance (Claude). The recovered code is kept untouched in [`legacy/`](legacy/), and
 > [`docs/PROVENANCE.md`](docs/PROVENANCE.md) shows exactly what is original and what was added. Git history starts in 2026;
-> nothing is backdated.
+> historical milestone dates are retrospective, not recovered Git history.
 
 ## The project
 
